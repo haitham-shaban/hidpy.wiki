@@ -37,11 +37,15 @@ pip3 install -r requirements.txt
 This package can be used either based on an integrated set of python notebooks that are documented in a step-by-step fashion to interactively show the results, or used from a simple command line interface (CLI) that can be launched relying on configuration files or command line arguments. We provide a detailed example that demonstrates how to use both approaches. 
 
 ## Running HidPy using Python notebooks
-This approach is detailed in this documentation [page](notebooks.md). 
+This approach is detailed in this documentation [page](notebooks). 
 
 ## Running HidPy using the command line interface 
-This approach is defailed in this documentation [page](cli.md). 
+This approach is defailed in this documentation [page](cli). 
 
+
+## Example: 
+
+A step-by-step example is shown in this [page](example)
 # Known Bugs or Feature Requests
 Please refer to the Github issue tracker for reportinh any bugs and helping us to fix them. In case users are willing to request any features, we indeed would be happy to provide prompot help. 
 
