@@ -29,11 +29,11 @@ pip3 install -r requirements.txt
 ```
 
 # How to run HiDPy?
-HidPy can be used from an integrated set of Python notebooks that are documented in a step-by-step fashion to interactively show the results. An easy guide can is available in this documentation [page](notebooks). 
+HidPy can be used from an integrated set of Python notebooks that are documented in a step-by-step fashion to interactively show the results. An easy guide can is available in this documentation [page](Notebooks). 
 
 
 ## Example: 
-A step-by-step example is shown in this [page](example).
+A step-by-step example is shown in this [page](Example).
 
 ## Sample datasets
 A few datasets, with which users can run and test HidPy are available in this [page](https://github.com/haitham-shaban/hidpy/tree/main/data/protocol)
@@ -63,4 +63,4 @@ If you use HiDPy for your research, kindly use the following ${\mathrm{B{\script
 
 * For more help, assistance or suggestions, please contact the principal author: [__Haitham Shaban, PhD__](https://ch.linkedin.com/in/haitham-shaban-a249314a)  
 
-* For technical assistance, please contact: [__Cesar Augusto Valades-Cruz__, PhD](https://cessvala.github.io/)
+* For technical assistance, please contact: [__Cesar Augusto Valades-Cruz, PhD__](https://cessvala.github.io/)

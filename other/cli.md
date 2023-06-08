@@ -10,7 +10,7 @@ The scripts can be either run using a simple configuration file that gathers all
 
 ## Using the configuration file
 
-As stated earlier, the configuration file gathers all the parameters that are needed to run the first and second stages sucessfully. The details of these parameters are exaplined in this [page](configuration.md). 
+As stated earlier, the configuration file gathers all the parameters that are needed to run the first and second stages sucessfully. The details of these parameters are exaplined in this [page](Configuration.md). 
 
 To run the first stage using the configuration file, run the following shell command:
 ```
