@@ -84,12 +84,24 @@ Assuming that we will use the __single-cell__ dataset located in this [directory
 
 5. We then create a nuclear mask using Otsu threshold to verify the shape got processed (1.7). The threshold used to create this mask can be updated in the __threshold_size__ parameter. Note that the mask is flipped along the X-axis. 
 
-6. The trajectories are then computed (1.8). We plot two images, a simple one on the initial frame, with which we can see the distribution of the trajectories (__single-cell_pixel-0.07_dt-0.20_threshold_170_trajectory.png__) and another one with quiver diagrams (__single-cell_pixel-0.07_dt-0.20_threshold_170_trajectory_quiver.png__) to verify the directions of the trajectories. 
+6. The trajectories are then computed (1.8). We plot two images, a simple one on the initial frame, with which we can see the distribution of the trajectories (__single-cell_pixel-0.07_dt-0.20_threshold_170_trajectory.png__) and another one with quiver diagrams (__single-cell_pixel-0.07_dt-0.20_threshold_170_trajectory_quiver.png__) to verify the directions of the trajectories. Note that te quiver trajectory image is relatively larger in terms of resolution to be able to observe the directionality of the arrows. 
 
 <p align="center">
   <img src="https://github.com/haitham-shaban/hidpy/wiki/images/single-cell_pixel-0.07_dt-0.20_threshold_170_trajectory.png" width=300>
   <img src="https://github.com/haitham-shaban/hidpy/wiki/images/single-cell_pixel-0.07_dt-0.20_threshold_170_trajectory_quiver.png" width=300>
 </p>
+
+7. The mean square displacement is then computed and fit to the models using Bayesian inference (1.9). This step will take a few minute to execute. It uses all the CPU cores in your machine. 
+
+8. We then plot the different maps representing the model selection [__single-cell_pixel-0.07_dt-0.20_threshold_170_model_selection.png__], diffusion constant [__single-cell_pixel-0.07_dt-0.20_threshold_170_diffusion_constant_matrix.png__], anomalus exponent [__single-cell_pixel-0.07_dt-0.20_threshold_170_anomalous_matrix.png__] and the drift velocity [__single-cell_pixel-0.07_dt-0.20_threshold_170_drift_velocity_matrix.png__]. The resulting plots are also saved into png images and displayed on the notebooks. 
+
+<p align="center">
+  <img src="https://github.com/haitham-shaban/hidpy/wiki/images/single-cell_pixel-0.07_dt-0.20_threshold_170_model_selection.png" width=300>
+  <img src="https://github.com/haitham-shaban/hidpy/wiki/images/single-cell_pixel-0.07_dt-0.20_threshold_170_diffusion_constant_matrix" width=300>
+  <img src="https://github.com/haitham-shaban/hidpy/wiki/images/single-cell_pixel-0.07_dt-0.20_threshold_170_diffusion_constant_matrix.png" width=300>
+  <img src="https://github.com/haitham-shaban/hidpy/wiki/images/single-cell_pixel-0.07_dt-0.20_threshold_170_drift_velocity_matrix.png" width=300>
+</p>
+
 
 ## General Notes 
 * The documentation of every stage and substage is available using the Markdonw language within the notbooks. 
