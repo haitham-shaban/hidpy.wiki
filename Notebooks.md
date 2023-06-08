@@ -72,11 +72,24 @@ Assuming that we will use the __single-cell__ dataset located in this [directory
 
 1. After loading the video sequence (1.3), the frames are stored in the __frames__ list. 
 
-2. We verify the sequence by plotting the first and last frames (1.4). 
+2. We verify the sequence by plotting the first and last frames (1.4). The resulting frames will be displayed on the notebook, and will also be written to the output directory [__single-cell_pixel-0.07_dt-0.20_threshold_170.png__]
+
 <p align="center">
-  <img src="https://github.com/haitham-shaban/hidpy/wiki/images/single-cell_pixel-0.07_dt-0.20_threshold_170.png" width=400>
+  <img src="https://github.com/haitham-shaban/hidpy/wiki/images/single-cell_pixel-0.07_dt-0.20_threshold_170.png" width=300>
 </p>
 
+3. The optical flow is then computed and the results are stored in the __u__ and __v__ matrices (1.5). 
+
+4. The resulting optical flow is interpolated only once and the __u__ and __v__ matrices are updated (1.6). 
+
+5. We then create a nuclear mask using Otsu threshold to verify the shape got processed (1.7). The threshold used to create this mask can be updated in the __threshold_size__ parameter. Note that the mask is flipped along the X-axis. 
+
+6. The trajectories are then computed (1.8). We plot two images, a simple one on the initial frame, with which we can see the distribution of the trajectories (__single-cell_pixel-0.07_dt-0.20_threshold_170_trajectory.png__) and another one with quiver diagrams (__single-cell_pixel-0.07_dt-0.20_threshold_170_trajectory_quiver.png__) to verify the directions of the trajectories. 
+
+<p align="center">
+  <img src="https://github.com/haitham-shaban/hidpy/wiki/images/single-cell_pixel-0.07_dt-0.20_threshold_170_trajectory.png" width=300>
+  <img src="https://github.com/haitham-shaban/hidpy/wiki/images/single-cell_pixel-0.07_dt-0.20_threshold_170_trajectory_quiver.png" width=300>
+</p>
 
 ## General Notes 
 * The documentation of every stage and substage is available using the Markdonw language within the notbooks. 
