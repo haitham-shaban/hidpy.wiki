@@ -61,6 +61,6 @@ If you use HiDPy for your research, kindly use the following ${\mathrm{B{\script
 
 # Contact
 
-* For more help, assistance or suggestions, please contact the principal author: [__Haitham Shaban, PhD__](https://ch.linkedin.com/in/haitham-shaban-a249314a)  
+* For general help, assistance or suggestions, please contact the principal author: [__Haitham Shaban, PhD__](https://ch.linkedin.com/in/haitham-shaban-a249314a)  
 
 * For technical assistance, please contact: [__Cesar Augusto Valades-Cruz, PhD__](https://cessvala.github.io/)
