@@ -26,13 +26,59 @@ packages = [['numpy', '1.22.3'],
 
 ```
 
-**NOTE:** The multi-processing package cannot be installed in [Python 3.8](https://github.com/pytorch/pytorch/issues/36515) onwards. For further details, please consult this [page](). 
-```
+### Note 
+The multi-processing package cannot be installed in [Python 3.8](https://github.com/pytorch/pytorch/issues/36515) onwards. For further details, please consult this [page](). 
 
 ## Notebook 01-hidpy-stage-1.ipynb
 
+In this notebook, we load the input video sequence, compute the optical flow maps, compute the trajectories, compute the MSD and apply Bayesian inference to the MSD.
 
-## Notes 
+The parameters of the input data are updated in the input panel 1.2. The user can set the following parameters: 
+
+```
+# Input video sequence (single sequence)   
+video_sequence = '%s/../data/single-cell/single-cell.tiff' % os.getcwd()
+
+# Pixel threshold, this value should be tested with trial-and-error
+pixel_threshold = 170
+
+# Pixel size (should be in microns, and should be known from the microscope camera)
+pixel_size = 0.065
+
+# Time step (should be in seconds)
+dt = 0.200  
+
+# The models. Users must either select all or some of them  
+models_selected = ['D','DA','V','DV','DAV'] 
+
+# Output directory, make sure it is not created in the repository directory 
+root_output_directory = '%s/../../hidpy.output/' % os.getcwd()
+
+# Get the prefix, typically with the name of the video sequence  
+prefix = '%s_pixel-%2.2f_dt-%2.2f_threshold_%s' % (pathlib.Path(video_sequence).stem, pixel_size, dt, pixel_threshold)
+```
+
+### Notes
++ The __pixel threshold__ value is selected based on trial and error. After loading the sequence, compute the trajectories and verify if the computed trajectories are acceptable to run the MSD step or not. 
++ The __pixel size__ and __dt__ values are obtained from the meta-data associated with the imaging sequence. 
++ The current implementation supports loading video sequences in __.tif__, __.tiff__, __.avi__ and __.mp4__ formats. 
++ The analysis results will be generated to the __root output directory__.  
++ Users are allowed to set the __prefix__ string, which will be used to label the output files.  
++ Make sure that the output directory is not created in the same directory of the repository. 
+
+### Procedure 
+
+Assuming that we will use the __single-cell__ dataset located in this [directory](https://github.com/haitham-shaban/hidpy/tree/main/data/single-cell/), the output prefix should be: __single-cell_pixel-0.07_dt-0.20_threshold_170__
+
+1. After loading the video sequence (1.3), the frames are stored in the __frames__ list. 
+
+2. We verify the sequence by plotting the first and last frames (1.4). 
+<p align="center">
+  <img src="https://github.com/haitham-shaban/hidpy/wiki/images/single-cell_pixel-0.07_dt-0.20_threshold_170.png" width=400>
+</p>
+
+
+## General Notes 
 * The documentation of every stage and substage is available using the Markdonw language within the notbooks. 
 
 * There are certain panels in the notebooks where users can set their own variables. These panels are editable, otherwise and particulary if you find the following note: __Note: Please do NOT edit this panel.__, these panels cannot be edited by the user.
