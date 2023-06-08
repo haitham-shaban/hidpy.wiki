@@ -1,13 +1,12 @@
-Welcome to the official documentation of the hidpy package. 
+Welcome to the official documentation of the HiDPy package. 
 
 # What is HiDPy?
-HidPy is a pythonic implementation of the HI-D technique that was preseneted earlier by Shaban et al., 2020. 
+HiDPy is a pythonic implementation of the HI-D technique that was preseneted earlier by Shaban et al., 2020. 
 Compared to the original implementation that was done in MATLAB, this implementation uses Python and a list of open source libraries that provide similar functionality, nevertheless with improved performance. The tools is composed of a set of documents Python notebooks that can be executed by users having limited programming experienc.    
 
 # Dependencies
-
 ## Main Dependencies 
-HidPy has the following dependencies:
+HiDPy has the following dependencies:
 + Scientific computing package: OpenCV (opencv.org) and its Python bindings.
 + Python’s scientific computing package: Numpy (numpy.org).
 + Python’s scientific computing package: Scipy (scipy.org).
@@ -23,13 +22,13 @@ We recommend having the following software applications installed on your machin
 + Jupyter notebook with Visual Studio Code (https://code.visualstudio.com).
 
 ## How to install dependencies?
-If you prefer to use hidpy in your own python environemnt, you can install the dependencies by running the following command(using python 3.8 or later)
+If you prefer to use HiDPy in your own python environemnt, you can install the dependencies by running the following command(using python 3.8 or later)
 
 ```
 pip3 install -r requirements.txt 
 ```
 
-# How to run HidPy?
+# How to run HiDPy?
 HidPy can be used from an integrated set of Python notebooks that are documented in a step-by-step fashion to interactively show the results. An easy guide can is available in this documentation [page](notebooks). 
 
 
@@ -43,11 +42,11 @@ A few datasets, with which users can run and test HidPy are available in this [p
 Please refer to the [Github issue tracker](https://github.com/haitham-shaban/hidpy/issues) for reporting any bugs and helping us to fix them. In case users are willing to request any features, we indeed would be happy to provide prompot help. 
 
 # License
-HidPy is available to download and use under the GNU General Public License, version 3 (GPL, or “free software”).
+HiDPy is available to download and use under the GNU General Public License, version 3 (GPL, or “free software”).
 
 # Citation
 
-If you use HidPy for your research, kindly use the following ${\mathrm{B{\scriptstyle{IB}} T_{\displaystyle E}X}}$ entry for citation until further notice:
+If you use HiDPy for your research, kindly use the following ${\mathrm{B{\scriptstyle{IB}} T_{\displaystyle E}X}}$ entry for citation until further notice:
 
 ```
 @article{abdellah2022genome,
