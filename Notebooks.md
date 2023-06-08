@@ -9,6 +9,28 @@ The pipeline consists of the following notebooks:
 
 + 03-hidpy-stage-3.ipynb: that executes the third stage of the pipeline that __compares between average statistics of Subpopulations from different biological conditions__. 
 
+## Notebook 00-install-dependencies.ipynb
+This notebook is composed of a single panel, where all the dependencies are listed in the ```packages``` list including the specific versions that were used to run the code. 
+
+```
+# Required packages 
+packages = [['numpy', '1.22.3'],
+            ['matplotlib', '3.5.1'],
+            ['seaborn', '0.11.2'],
+            ['tqdm', '4.63.0'],
+            ['pomegranate', '0.14.8'] ,
+            ['scipy', '1.8.0'],
+            ['opencv-python', '4.6.0.66'] ,
+            ['joblib', '1.1.0'],
+            ['multiprocessing', '3.8.1']]
+
+```
+
+**NOTE:** The multi-processing package cannot be installed in [Python 3.8](https://github.com/pytorch/pytorch/issues/36515) onwards. For further details, please consult this [page](). 
+```
+
+## Notebook 01-hidpy-stage-1.ipynb
+
 
 ## Notes 
 * The documentation of every stage and substage is available using the Markdonw language within the notbooks. 
