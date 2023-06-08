@@ -32,9 +32,6 @@ pip3 install -r requirements.txt
 HidPy can be used from an integrated set of Python notebooks that are documented in a step-by-step fashion to interactively show the results. An easy guide can is available in this documentation [page](Notebooks). 
 
 
-## Example: 
-A step-by-step example is shown in this [page](Example).
-
 ## Sample datasets
 A few datasets, with which users can run and test HidPy are available in this [page](https://github.com/haitham-shaban/hidpy/tree/main/data/protocol)
 
