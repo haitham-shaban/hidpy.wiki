@@ -113,6 +113,24 @@ This stage loads the intermediate results (__.pickle files__) generated from the
 
 2. The content of the picke files are loaded, and then ... CESAR
 
+<p align="center">
+  <img src="https://github.com/haitham-shaban/hidpy/wiki/images/single-cell_pixel-0.07_dt-0.20_threshold_170_d_a_v_multiple.png" width=400>
+</p>
+
+<p align="center">
+  <img src="https://github.com/haitham-shaban/hidpy/wiki/images/single-cell_pixel-0.07_dt-0.20_threshold_170_d_a_v_constrained.png" width=400>
+</p>
+
+3. 
+
+<p align="center">
+  <img src="https://github.com/haitham-shaban/hidpy/wiki/images/single-cell_pixel-0.07_dt-0.20_threshold_170_Populations_D.png" width=400>
+
+  <img src="https://github.com/haitham-shaban/hidpy/wiki/images/single-cell_pixel-0.07_dt-0.20_threshold_170_Populations_A.png" width=400>
+
+  <img src="https://github.com/haitham-shaban/hidpy/wiki/images/single-cell_pixel-0.07_dt-0.20_threshold_170_Populations_V.png" width=400>
+</p>
+
 ## Notebook 03-hidpy-stage-3.ipynb
 
 This notebooks loads the statitics from stage 2, but only for different conditions.
