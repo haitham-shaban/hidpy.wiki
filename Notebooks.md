@@ -96,16 +96,31 @@ Assuming that we will use the __single-cell__ dataset located in this [directory
 8. We then plot the different maps representing the model selection [__single-cell_pixel-0.07_dt-0.20_threshold_170_model_selection.png__], diffusion constant [__single-cell_pixel-0.07_dt-0.20_threshold_170_diffusion_constant_matrix.png__], anomalus exponent [__single-cell_pixel-0.07_dt-0.20_threshold_170_anomalous_matrix.png__] and the drift velocity [__single-cell_pixel-0.07_dt-0.20_threshold_170_drift_velocity_matrix.png__]. The resulting plots are also saved into png images and displayed on the notebooks. 
 
 <p align="center">
-  <img src="https://github.com/haitham-shaban/hidpy/wiki/images/single-cell_pixel-0.07_dt-0.20_threshold_170_model_selection.png" width=300>
-  <img src="https://github.com/haitham-shaban/hidpy/wiki/images/single-cell_pixel-0.07_dt-0.20_threshold_170_diffusion_constant_matrix" width=300>
-  <img src="https://github.com/haitham-shaban/hidpy/wiki/images/single-cell_pixel-0.07_dt-0.20_threshold_170_diffusion_constant_matrix.png" width=300>
-  <img src="https://github.com/haitham-shaban/hidpy/wiki/images/single-cell_pixel-0.07_dt-0.20_threshold_170_drift_velocity_matrix.png" width=300>
+  <img src="https://github.com/haitham-shaban/hidpy/wiki/images/single-cell_pixel-0.07_dt-0.20_threshold_170_model_selection.png" width=150>
+  <img src="https://github.com/haitham-shaban/hidpy/wiki/images/single-cell_pixel-0.07_dt-0.20_threshold_170_diffusion_constant_matrix.png" width=150>
+
+  <img src="https://github.com/haitham-shaban/hidpy/wiki/images/single-cell_pixel-0.07_dt-0.20_threshold_170_diffusion_constant_matrix.png" width=150>
+  <img src="https://github.com/haitham-shaban/hidpy/wiki/images/single-cell_pixel-0.07_dt-0.20_threshold_170_drift_velocity_matrix.png" width=150>
 </p>
 
+9. The intermediate results that will be used in the second notebook, will be then stored to __.pickle__ files (1.11).
+
+## Notebook 02-hidpy-stage-2.ipynb
+
+This stage loads the intermediate results (__.pickle files__) generated from the analysis of the first stage and applies user-defined deconvolution models and plots the analysis results to complete the workflow.
+
+1. Adjust in the input panel that paths where the __.pickle files__ that are generated in the first stage are located (2.2). The user should choose the maximum number of distributions before executing the following panels. The other parameters (nbins and tick_count are only for display). 
+
+2. The content of the picke files are loaded, and then ... CESAR
+
+## Notebook 03-hidpy-stage-3.ipynb
+
+This notebooks loads the statitics from stage 2, but only for different conditions.
+
+1. CESAR
 
 ## General Notes 
 * The documentation of every stage and substage is available using the Markdonw language within the notbooks. 
-
 * There are certain panels in the notebooks where users can set their own variables. These panels are editable, otherwise and particulary if you find the following note: __Note: Please do NOT edit this panel.__, these panels cannot be edited by the user.
 
 * Each stage in the notebook has an identifier, for example: 1.1, 1.2, ... Therefore and in case you report an error, please send use this identifier to report the issue, and it would be better to attach a screenshot of the issue to let us help you easily. 
