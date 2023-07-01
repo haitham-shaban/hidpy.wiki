@@ -35,6 +35,10 @@ HidPy can be used from an integrated set of Python notebooks that are documented
 ## Sample datasets
 A few datasets, with which users can run and test HidPy are available in this [page](https://github.com/haitham-shaban/hidpy/tree/main/data/protocol)
 
+
+## Batch Analysis
+Batch execution of 01-hidpy-stage-1.ipynb can be performed using the Python library Papermill, as shown in notebooks/batchAnalysis.py
+
 # Known Bugs or Feature Requests
 Please refer to the [Github issue tracker](https://github.com/haitham-shaban/hidpy/issues) for reporting any bugs and helping us to fix them. In case users are willing to request any features, we indeed would be happy to provide prompot help. 
 
