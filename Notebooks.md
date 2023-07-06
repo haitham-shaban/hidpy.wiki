@@ -27,7 +27,7 @@ packages = [['numpy', '1.22.3'],
 ```
 
 ### Note 
-The multi-processing package cannot be installed in [Python 3.8](https://github.com/pytorch/pytorch/issues/36515) onwards. It is included in the basic installation of python, for further details, please consult this [page](https://github.com/pytorch/pytorch/issues/36515). 
+The multi-processing package cannot be installed in [Python 3.8](https://github.com/pytorch/pytorch/issues/36515) onwards. From [Python 3.8], it is a built-in module in Python, for further details, please consult this [page](https://docs.python.org/3/library/multiprocessing.html). 
 
 ## Notebook 01-hidpy-stage-1.ipynb
 
