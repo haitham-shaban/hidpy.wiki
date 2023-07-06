@@ -33,7 +33,7 @@ HidPy can be used from an integrated set of Python notebooks that are documented
 
 
 ## Sample datasets
-A few datasets, with which users can run and test HidPy are available in this [page](https://github.com/haitham-shaban/hidpy/tree/main/data/protocol)
+A few datasets, with which users can run and test HidPy are available in this [page](https://github.com/haitham-shaban/hidpy/tree/main/data)
 
 
 ## Batch Analysis
