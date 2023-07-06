@@ -70,40 +70,46 @@ For Batch use: This cell should be marked as 'Parameters' for reference check: [
 
 ### Procedure 
 
-Assuming that we will use the __single-cell__ dataset located in this [directory](https://github.com/haitham-shaban/hidpy/tree/main/data/single-cell/), the output prefix should be: __single-cell_pixel-0.07_dt-0.20_threshold_170__
+Assuming that we will use the __h2b__ dataset located in this [directory](https://github.com/haitham-shaban/hidpy/tree/main/data/h2b/), the output prefix should be: __h2b_pixel-0.07_dt-0.20_threshold_0.05__
 
-1. After loading the video sequence (1.3), the frames are stored in the __frames__ list. 
+1. After loading the video sequence (1.3), the frames are stored in the __frames__ list. Then we applied a normalization and denoising. 
 
-2. We verify the sequence by plotting the first and last frames (1.4). The resulting frames will be displayed on the notebook, and will also be written to the output directory [__single-cell_pixel-0.07_dt-0.20_threshold_170.png__]
-
-<p align="center">
-  <img src="https://github.com/haitham-shaban/hidpy/wiki/images/single-cell_pixel-0.07_dt-0.20_threshold_170.png" width=300>
-</p>
-
-3. The optical flow is then computed and the results are stored in the __u__ and __v__ matrices (1.5). 
-
-4. The resulting optical flow is interpolated only once and the __u__ and __v__ matrices are updated (1.6). 
-
-5. We then create a nuclear mask using Otsu threshold to verify the shape got processed (1.7). The threshold used to create this mask can be updated in the __threshold_size__ parameter. Note that the mask is flipped along the X-axis. 
-
-6. The trajectories are then computed (1.8). We plot two images, a simple one on the initial frame, with which we can see the distribution of the trajectories (__single-cell_pixel-0.07_dt-0.20_threshold_170_trajectory.png__) and another one with quiver diagrams (__single-cell_pixel-0.07_dt-0.20_threshold_170_trajectory_quiver.png__) to verify the directions of the trajectories. Note that te quiver trajectory image is relatively larger in terms of resolution to be able to observe the directionality of the arrows. 
+2. We verify the sequence by plotting the first and last frames (1.5). The resulting frames will be displayed on the notebook, and will also be written to the output directory [__h2b_pixel-0.09_dt-0.20_threshold_0.05.png__]
 
 <p align="center">
-  <img src="https://github.com/haitham-shaban/hidpy/wiki/images/single-cell_pixel-0.07_dt-0.20_threshold_170_trajectory.png" width=300>
-  <img src="https://github.com/haitham-shaban/hidpy/wiki/images/single-cell_pixel-0.07_dt-0.20_threshold_170_trajectory_quiver.png" width=300>
+  <img src="https://github.com/haitham-shaban/hidpy/assets/42865170/2f2bb4cd-d7a3-4ca3-aa3b-e42e8ebe55a9" width=300>
 </p>
 
-7. The mean square displacement is then computed and fit to the models using Bayesian inference (1.9). This step will take a few minute to execute. It uses all the CPU cores in your machine. 
+3. We then create a nuclear mask using Otsu threshold to verify the shape got processed (1.6). The threshold used to create this mask can be updated in the __threshold_size__ parameter. Note that the mask is flipped along the X-axis. 
 
-8. We then plot the different maps representing the model selection [__single-cell_pixel-0.07_dt-0.20_threshold_170_model_selection.png__], diffusion constant [__single-cell_pixel-0.07_dt-0.20_threshold_170_diffusion_constant_matrix.png__], anomalus exponent [__single-cell_pixel-0.07_dt-0.20_threshold_170_anomalous_matrix.png__] and the drift velocity [__single-cell_pixel-0.07_dt-0.20_threshold_170_drift_velocity_matrix.png__]. The resulting plots are also saved into png images and displayed on the notebooks. 
+4. The optical flow is then computed and the results are stored in the __u__ and __v__ matrices (1.7). We plot the flow fields between the two first frames (1.7A). 
 
 <p align="center">
-  <img src="https://github.com/haitham-shaban/hidpy/wiki/images/single-cell_pixel-0.07_dt-0.20_threshold_170_model_selection.png" width=150>
-  <img src="https://github.com/haitham-shaban/hidpy/wiki/images/single-cell_pixel-0.07_dt-0.20_threshold_170_diffusion_constant_matrix.png" width=150>
-
-  <img src="https://github.com/haitham-shaban/hidpy/wiki/images/single-cell_pixel-0.07_dt-0.20_threshold_170_diffusion_constant_matrix.png" width=150>
-  <img src="https://github.com/haitham-shaban/hidpy/wiki/images/single-cell_pixel-0.07_dt-0.20_threshold_170_drift_velocity_matrix.png" width=150>
+  <img src="https://github.com/haitham-shaban/hidpy/assets/42865170/a0028a41-08f2-4e32-8060-1a8dbed29af2" width=400>
 </p>
+
+5. The resulting optical flow is interpolated only once and the __u__ and __v__ matrices are updated (1.8). 
+
+6. The trajectories are then computed (1.9). We plot three images, a simple one on the initial frame, with which we can see the distribution of the trajectories (__h2b_pixel-0.09_dt-0.20_threshold_0.05_trajectory.png__),another one with quiver diagrams (__hh2b_pixel-0.09_dt-0.20_threshold_0.05_trajectory_quiver.png__) to verify the directions of the trajectories and another with a colorcode based on time (__h2b_pixel-0.09_dt-0.20_threshold_0.05_trajectory_timecode.png__). Note that te quiver trajectory image is relatively larger in terms of resolution to be able to observe the directionality of the arrows. 
+
+<p align="center">
+  <img src="https://github.com/haitham-shaban/hidpy/assets/42865170/08d54423-9cd9-433c-a9c6-2ef770a14c6f" width=300>
+  <img src="https://github.com/haitham-shaban/hidpy/assets/42865170/f9eb9534-6da7-469e-b139-41b1cd288b77" width=300>
+  <img src="https://github.com/haitham-shaban/hidpy/assets/42865170/ebc37ea4-1af6-489a-a525-907724cc53dd" width=300>
+</p>
+
+7. The mean square displacement is then computed and fit to the models using Bayesian inference (1.10). This step will take a few minute to execute. It uses all the CPU cores in your machine. 
+
+8. We then plot the different maps representing the model selection [__h2b_pixel-0.09_dt-0.20_threshold_0.05_model_selection.png__], diffusion constant [__h2b_pixel-0.09_dt-0.20_threshold_0.05_diffusion_constant_matrix.png__], anomalus exponent [__h2b_pixel-0.09_dt-0.20_threshold_0.05_anomalous_matrix.png__] and the drift velocity [__h2b_pixel-0.09_dt-0.20_threshold_0.05_drift_velocity_matrix.png__]. The resulting plots are also saved into png images and displayed on the notebooks. 
+
+<p align="center">
+  <img src="https://github.com/haitham-shaban/hidpy/assets/42865170/19cb9420-41d4-46f0-a17b-59b0104c6913" width=150>
+  <img src="https://github.com/haitham-shaban/hidpy/assets/42865170/7fb81f66-f34a-4272-85d0-c6984737fc85x.png" width=150>
+
+  <img src="https://github.com/haitham-shaban/hidpy/assets/42865170/f84c8cfa-8660-468d-86f5-d042b0c50a6b" width=150>
+  <img src="https://github.com/haitham-shaban/hidpy/assets/42865170/429676c1-ca50-4079-9739-1efd79eb96cf" width=150>
+</p>
+
 
 9. The intermediate results that will be used in the second notebook, will be then stored to __.pickle__ files (1.11).
 
