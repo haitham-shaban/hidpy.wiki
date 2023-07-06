@@ -90,7 +90,7 @@ Assuming that we will use the __h2b__ dataset located in this [directory](https:
 
 5. The resulting optical flow is interpolated only once and the __u__ and __v__ matrices are updated (1.8). 
 
-6. The trajectories are then computed (1.9). We plot three images, a simple one on the initial frame, with which we can see the distribution of the trajectories (__h2b_pixel-0.09_dt-0.20_threshold_0.05_trajectory.png__),another one with quiver diagrams (__hh2b_pixel-0.09_dt-0.20_threshold_0.05_trajectory_quiver.png__) to verify the directions of the trajectories and another with a colorcode based on time (__h2b_pixel-0.09_dt-0.20_threshold_0.05_trajectory_timecode.png__). Note that te quiver trajectory image is relatively larger in terms of resolution to be able to observe the directionality of the arrows. 
+6. The trajectories are then computed (1.9). We plot three images, a simple one on the initial frame, with which we can see the distribution of the trajectories (__h2b_pixel-0.09_dt-0.20_threshold_0.05_trajectory.png__),another one with quiver diagrams (__hh2b_pixel-0.09_dt-0.20_threshold_0.05_trajectory_quiver.png__) to verify the directions of the trajectories and another with a colorcode based on time (__h2b_pixel-0.09_dt-0.20_threshold_0.05_trajectory_timecode.png__). Note that the quiver trajectory image is relatively larger in terms of resolution to be able to observe the directionality of the arrows. 
 
 <p align="center">
   <img src="https://github.com/haitham-shaban/hidpy/assets/42865170/08d54423-9cd9-433c-a9c6-2ef770a14c6f" width=300>
@@ -100,18 +100,18 @@ Assuming that we will use the __h2b__ dataset located in this [directory](https:
 
 7. The mean square displacement is then computed and fit to the models using Bayesian inference (1.10). This step will take a few minute to execute. It uses all the CPU cores in your machine. 
 
-8. We then plot the different maps representing the model selection [__h2b_pixel-0.09_dt-0.20_threshold_0.05_model_selection.png__], diffusion constant [__h2b_pixel-0.09_dt-0.20_threshold_0.05_diffusion_constant_matrix.png__], anomalus exponent [__h2b_pixel-0.09_dt-0.20_threshold_0.05_anomalous_matrix.png__] and the drift velocity [__h2b_pixel-0.09_dt-0.20_threshold_0.05_drift_velocity_matrix.png__]. The resulting plots are also saved into png images and displayed on the notebooks. 
+8. We then plot the different maps(1.11) representing the model selection [__h2b_pixel-0.09_dt-0.20_threshold_0.05_model_selection.png__], diffusion constant [__h2b_pixel-0.09_dt-0.20_threshold_0.05_diffusion_constant_matrix.png__], anomalous exponent [__h2b_pixel-0.09_dt-0.20_threshold_0.05_anomalous_matrix.png__] and the drift velocity [__h2b_pixel-0.09_dt-0.20_threshold_0.05_drift_velocity_matrix.png__]. The resulting plots are also saved into png images and displayed on the notebooks. 
 
 <p align="center">
-  <img src="https://github.com/haitham-shaban/hidpy/assets/42865170/19cb9420-41d4-46f0-a17b-59b0104c6913" width=150>
-  <img src="https://github.com/haitham-shaban/hidpy/assets/42865170/7fb81f66-f34a-4272-85d0-c6984737fc85x.png" width=150>
+  <img src="https://github.com/haitham-shaban/hidpy/assets/42865170/19cb9420-41d4-46f0-a17b-59b0104c6913" width=200>
+  <img src="https://github.com/haitham-shaban/hidpy/assets/42865170/7fb81f66-f34a-4272-85d0-c6984737fc85x.png" width=200>
 
-  <img src="https://github.com/haitham-shaban/hidpy/assets/42865170/f84c8cfa-8660-468d-86f5-d042b0c50a6b" width=150>
-  <img src="https://github.com/haitham-shaban/hidpy/assets/42865170/429676c1-ca50-4079-9739-1efd79eb96cf" width=150>
+  <img src="https://github.com/haitham-shaban/hidpy/assets/42865170/f84c8cfa-8660-468d-86f5-d042b0c50a6b" width=200>
+  <img src="https://github.com/haitham-shaban/hidpy/assets/42865170/429676c1-ca50-4079-9739-1efd79eb96cf" width=200>
 </p>
 
 
-9. The intermediate results that will be used in the second notebook, will be then stored to __.pickle__ files (1.11).
+9. The intermediate results that will be used in the second notebook, will be then stored to __.pickle__ files (1.12).
 
 ## Notebook 02-hidpy-stage-2.ipynb
 
@@ -119,7 +119,7 @@ This stage loads the intermediate results (__.pickle files__) generated from the
 
 1. Adjust in the input panel that paths where the __.pickle files__ that are generated in the first stage are located (2.2). The user should choose the maximum number of distributions before executing the following panels. The other parameters (nbins and tick_count are only for display). 
 
-2. The content of the picke files are loaded, and then ... CESAR
+2. The content of the picke files are loaded, and then ... 
 
 <p align="center">
   <img src="https://github.com/haitham-shaban/hidpy/wiki/images/single-cell_pixel-0.07_dt-0.20_threshold_170_d_a_v_multiple.png" width=800>
@@ -143,9 +143,9 @@ This stage loads the intermediate results (__.pickle files__) generated from the
 
 ## Notebook 03-hidpy-stage-3.ipynb
 
-This notebooks loads the statitics from stage 2, but only for different conditions.
+This notebooks loads the statistics from stage 2, but only for different conditions.
 
-1. CESAR
+1. 
 
 ## General Notes 
 * The documentation of every stage and substage is available using the Markdonw language within the notbooks. 
