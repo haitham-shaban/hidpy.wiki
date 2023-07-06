@@ -37,22 +37,22 @@ The parameters of the input data are updated in the input panel 1.2. The user ca
 
 ```
 # Input video sequence (single sequence)   
-video_sequence = '%s/../data/single-cell/single-cell.tiff' % os.getcwd()
+video_sequence = '%s/../data/h2b/h2b.tif' % os.getcwd()
+
+# Output directory 
+root_output_directory = '%s/../../hidpy.output/' % os.getcwd()
 
 # Pixel threshold, this value should be tested with trial-and-error
-pixel_threshold = 170
+pixel_threshold = 0.05 
 
 # Pixel size (should be in microns, and should be known from the microscope camera)
-pixel_size = 0.065
+pixel_size = 0.088
 
 # Time step (should be in seconds)
 dt = 0.200  
 
 # The models. Users must either select all or some of them  
 models_selected = ['D','DA','V','DV','DAV'] 
-
-# Output directory, make sure it is not created in the repository directory 
-root_output_directory = '%s/../../hidpy.output/' % os.getcwd()
 
 # Get the prefix, typically with the name of the video sequence  
 prefix = '%s_pixel-%2.2f_dt-%2.2f_threshold_%s' % (pathlib.Path(video_sequence).stem, pixel_size, dt, pixel_threshold)
@@ -65,6 +65,8 @@ prefix = '%s_pixel-%2.2f_dt-%2.2f_threshold_%s' % (pathlib.Path(video_sequence).
 + The analysis results will be generated to the __root output directory__.  
 + Users are allowed to set the __prefix__ string, which will be used to label the output files.  
 + Make sure that the output directory is not created in the same directory of the repository. 
+
+For Batch use: This cell should be marked as 'Parameters' for reference check: [page] (https://papermill.readthedocs.io/en/latest/usage-parameterize.html)
 
 ### Procedure 
 
