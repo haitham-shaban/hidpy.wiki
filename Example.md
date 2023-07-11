@@ -1,1 +1,1 @@
-The dataset must be selected first to take all the screenshots needed to display.
+Please refer to [Notebooks](https://github.com/haitham-shaban/hidpy/wiki/Notebooks) to see described examples per Notebook stage.
