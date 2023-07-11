@@ -113,42 +113,61 @@ Assuming that we will use the __h2b__ dataset located in this [directory](https:
 
 9. The intermediate results that will be used in the second notebook, will be then stored to __.pickle__ files (1.12).
 
+
 ## Notebook 02-hidpy-stage-2.ipynb
 
-This stage loads the intermediate results (__.pickle files__) generated from the analysis of the first stage and applies user-defined deconvolution models and plots the analysis results to complete the workflow.
+This stage loads the intermediate results (__.pickle files__) generated from the analysis of the first stage and applies user-defined deconvolution models and plots the analysis results to complete the workflow. We recommend to put all the __.pickle files__ belongs to one condition in a single folder. This will facilitate the comparison stage.
 
-1. Adjust in the input panel that paths where the __.pickle files__ that are generated in the first stage are located (2.2). The user should choose the maximum number of distributions before executing the following panels. The other parameters (nbins and tick_count are only for display). 
+1. Adjust in the input panel the paths where the __.pickle files__ that are generated in the first stage are located (2.2). The user should choose the maximum number of distributions(npop) before executing the following panels. The other parameters (nbins and tick_count are only for display). Additionally, it should indicate the parameters that will be deconvolved (e.g., ['D','A','V']).
 
-2. The content of the picke files are loaded, and then ... 
-
-<p align="center">
-  <img src="https://github.com/haitham-shaban/hidpy/wiki/images/single-cell_pixel-0.07_dt-0.20_threshold_170_d_a_v_multiple.png" width=800>
-</p>
+2. Deconvolution General Mixture Model (GMM) Multiple (2.3). In this step, GMM is evaluated on all types of distributions (lognormal and normal) and for subpopulations (1 to npop). Evaluation is done using the Bayesian information criterion (BIC). The deconvolution results are
+summarized in a table representing the fraction of cells from the analyzed dataset. The results are best described by a combination of distribution type and the number of sub-populations for every model parameter. This is shown as table. 
 
 <p align="center">
-  <img src="https://github.com/haitham-shaban/hidpy/wiki/images/single-cell_pixel-0.07_dt-0.20_threshold_170_d_a_v_constrained.png" width=800>
+  <img src="https://github.com/haitham-shaban/hidpy/assets/42865170/395299c5-3c97-47ea-b764-35b8860c09e6" width=400>
 </p>
 
-3. 
+3. Plots of GMM deconvolution per cell can be shown in (2.4) for inspection. The user should change the variable showplots to True. 
+
+4. Before running the GMM constrained (2.5), users should inspect the GMM table and select the optimal combination of distribution type and the number of sub-populations for each parameter within the analyzed data set. Unless previous knowledge about the number of populations and/or the distribution is available, the user is advised to leave the default solution proposed by Hidpy. In this step, the user can indicate a manual input to ignore the default parameters. Then GMM constrained can be run.
+
+
+5. Then the GMM constrained histograms are generated of populations distribution for each selected model parameter
 
 <p align="center">
-  <img src="https://github.com/haitham-shaban/hidpy/wiki/images/single-cell_pixel-0.07_dt-0.20_threshold_170_Populations_D.png" width=600>
+  <img src="https://github.com/haitham-shaban/hidpy/assets/42865170/526daeae-2252-4b75-b5f5-1621b74f72aa" width=800>
 </p>
+
+6. Later, maps of population distribution for each selected model parameter (2.7), including the mean, median, standard deviation and iqr per population.
+
 <p align="center">
-  <img src="https://github.com/haitham-shaban/hidpy/wiki/images/single-cell_pixel-0.07_dt-0.20_threshold_170_Populations_A.png" width=600>
+  <img src="https://github.com/haitham-shaban/hidpy/assets/42865170/8c902d1a-401b-46e8-9386-c88e250d8159" width=400>
+  <img src="https://github.com/haitham-shaban/hidpy/assets/42865170/bf34209f-5a0b-4f30-81b4-b3fe8e93797d" width=400>
+  <img src="https://github.com/haitham-shaban/hidpy/assets/42865170/2537e27b-4325-498d-82a3-2516c38f8b5f" width=400>
 </p>
-<p align="center">
-  <img src="https://github.com/haitham-shaban/hidpy/wiki/images/single-cell_pixel-0.07_dt-0.20_threshold_170_Populations_V.png" width=600>
-</p>
+
+7. Finally, Hidpy will generate a pickle file with the statistics of the files in the current condition (2.8). This pickle file (__Statistics.pickle__) will be used in the following notebook to compare conditions.
 
 ## Notebook 03-hidpy-stage-3.ipynb
 
 This notebooks loads the statistics from stage 2, but only for different conditions.
 
-1. 
+1. In the input panel (3.2), user has to enter the path of the __Statistics.pickle files__, current implementation can accepts more than 2 conditions comparison. Additionally, user should indicate the path for one Excel file including the data used for the analysis. In addition, user should indicate the name per condition, as well as the parameter to compare. 
+
+2. Then Hidpy will read the statistics saved previously in stage 2 (3.3).
+
+3. Then, it will generate a plot per biophysical parameter comparing each condition (3.4). 
+
+<p align="center">
+  <img src="https://github.com/haitham-shaban/hidpy/assets/42865170/17cd7d55-d1f3-4546-a298-276cc5054ffc" width=300>
+  <img src="https://github.com/haitham-shaban/hidpy/assets/42865170/f09c24c3-9212-4aba-a05f-984de227ad77" width=290>
+  <img src="https://github.com/haitham-shaban/hidpy/assets/42865170/f3a158f6-6b69-4c36-bdf1-a4ba5c92c0a4" width=300>
+</p>
+
+4. Finally, results will be saved in Excel file (3.5) and statistics t-test could be performed (3.6)
 
 ## General Notes 
-* The documentation of every stage and substage is available using the Markdonw language within the notbooks. 
+* The documentation of every stage and substage is available using the Markdown language within the notbooks. 
 * There are certain panels in the notebooks where users can set their own variables. These panels are editable, otherwise and particulary if you find the following note: __Note: Please do NOT edit this panel.__, these panels cannot be edited by the user.
 
 * Each stage in the notebook has an identifier, for example: 1.1, 1.2, ... Therefore and in case you report an error, please send use this identifier to report the issue, and it would be better to attach a screenshot of the issue to let us help you easily. 
