@@ -1,7 +1,9 @@
 # Installation Issues 
 
 ## The multiprocessing package
-The multiprocessing package cannot be installed in [Python 3.8](https://github.com/pytorch/pytorch/issues/36515) onwards
+The multiprocessing package cannot be installed in [Python 3.8](https://github.com/pytorch/pytorch/issues/36515) onwards. 
+
+From __Python 3.8__, multi-procesing package is a built-in module in Python, for further details, please consult this [page](https://docs.python.org/3/library/multiprocessing.html).  If you get the following error, please remove multi-processing from the __requirements.txt__ file
 
 The following issue can reproduce the following error:
 
