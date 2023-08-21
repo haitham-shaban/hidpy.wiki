@@ -9,6 +9,11 @@ The pipeline consists of the following notebooks:
 
 + 03-hidpy-stage-3.ipynb: that executes the third stage of the pipeline that __compares between average statistics of Subpopulations from different biological conditions__. 
 
+
+## Creating a virtual environment 
+
+To maintain a dedicated environment with which you can install all the dependencies of ```hidpy```, you can use python virtual environments. A dedicated tutorial on how to install ```venv``` with ```vscode``` is available [here](https://code.visualstudio.com/docs/python/python-tutorial#_create-a-virtual-environment). To install all the dependencies, you can use the ```pip``` executable created within your virtual environment and give the requirements.txt file as an input or you can proceed directly to the ```00-install-dependencies.ipynb``` notebook.   
+
 ## Notebook 00-install-dependencies.ipynb
 This notebook is composed of a single panel, where all the dependencies are listed in the ```packages``` list including the specific versions that were used to run the code. 
 
@@ -16,18 +21,36 @@ This notebook is composed of a single panel, where all the dependencies are list
 # Required packages 
 packages = [['numpy', '1.22.3'],
             ['matplotlib', '3.5.1'],
+            ['pandas', '2.0.1'],
             ['seaborn', '0.11.2'],
             ['tqdm', '4.63.0'],
             ['pomegranate', '0.14.8'] ,
             ['scipy', '1.8.0'],
-            ['opencv-python', '4.6.0.66'] ,
+            ['opencv-python', '4.6.0.66'],
+            ['imageio', '2.31.1'],
+            ['scikit-image', '0.21.0'],
             ['joblib', '1.1.0'],
-            ['multiprocessing', '3.8.1']]
+            ['xlsxwriter', '3.1.2']]
 
 ```
 
 ### Note 
 The multi-processing package cannot be installed in [Python 3.8](https://github.com/pytorch/pytorch/issues/36515) onwards. From [Python 3.8], multi-procesing package is a built-in module in Python, for further details, please consult this [page](https://docs.python.org/3/library/multiprocessing.html). 
+
+For this reason, we have added a specific installation function to verify the version of the python available in your system to install the ```multiprocessing``` library without showing any issues. 
+
+```
+def install_multiprocessing():
+    import subprocess
+    from packaging import version
+    import sys 
+    import platform 
+    if version.parse(str(platform.python_version())) > version.parse("3.6.0"):
+        print('The multiprocessing is already integrated and needs no installation')
+    else:
+        print('Installing: multiprocessing')
+        subprocess.check_call([sys.executable, "-m", "pip", "install", "multiprocessing"])
+```
 
 ## Notebook 01-hidpy-stage-1.ipynb
 
