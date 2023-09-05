@@ -91,8 +91,7 @@ prefix = '%s_pixel-%2.2f_dt-%2.2f_threshold_%s' % (pathlib.Path(video_sequence).
 + The analysis results will be generated to the __root output directory__.  
 + Users are allowed to set the __prefix__ string, which will be used to label the output files.  
 + Make sure that the output directory is not created in the same directory of the repository. 
-+ The __coefficient of determination (R$^2$)__ threshold is recommended to keep pixels with higher statistical significance. The default value is R$^2$ > 0.6. A higher R2 threshold implies higher statistical significance, but it could also lead to a reduction in the number
-of analyzed pixels
++ The __coefficient of determination (*R <sup>2</sup>*)__ threshold is recommended to keep pixels with higher statistical significance. The default value is *R <sup>2</sup>* > 0.6. A higher *R<sup>2</sup>* threshold implies higher statistical significance, but it could also lead to a reduction in the number of analyzed pixels.
 
 For Batch use: This cell should be marked as 'Parameters' for reference check: [page] (https://papermill.readthedocs.io/en/latest/usage-parameterize.html)
 
@@ -128,7 +127,7 @@ Assuming that we will use the __h2b__ dataset located in this [directory](https:
 
 7. The mean square displacement is then computed and fit to the models using Bayesian inference (1.10). This step will take a few minute to execute. It uses all the CPU cores in your machine. 
 
-8. We then plot the different maps(1.11) representing the model selection [__h2b_pixel-0.09_dt-0.20_threshold_0.05_model_selection.png__], diffusion constant [__h2b_pixel-0.09_dt-0.20_threshold_0.05_diffusion_constant_matrix.png__], anomalous exponent [__h2b_pixel-0.09_dt-0.20_threshold_0.05_anomalous_matrix.png__] and the drift velocity [__h2b_pixel-0.09_dt-0.20_threshold_0.05_drift_velocity_matrix.png__]. The resulting plots are also saved into png images and displayed on the notebooks. 
+8. We then plot the different maps(1.11) representing the model selection [__h2b_pixel-0.09_dt-0.20_threshold_0.05_model_selection.png__], diffusion constant [__h2b_pixel-0.09_dt-0.20_threshold_0.05_diffusion_constant_matrix.png__], anomalous exponent [__h2b_pixel-0.09_dt-0.20_threshold_0.05_anomalous_matrix.png__] and the drift velocity [__h2b_pixel-0.09_dt-0.20_threshold_0.05_drift_velocity_matrix.png__]. The resulting plots are also saved into png images and displayed on the notebooks. In addition, currently it is possible to plot a normalized version of the diffusion constant, *D<sub>norm</sub>=log<sub>10</sub> (D * 1 s<sup>&alpha;</sup>/&mu;m<sup>2</sup>)*.
 
 <p align="center">
   <img src="https://github.com/haitham-shaban/hidpy/assets/42865170/19cb9420-41d4-46f0-a17b-59b0104c6913" width=200>
@@ -146,7 +145,7 @@ Assuming that we will use the __h2b__ dataset located in this [directory](https:
 
 This stage loads the intermediate results (__.pickle files__) generated from the analysis of the first stage and applies user-defined deconvolution models and plots the analysis results to complete the workflow. We recommend to put all the __.pickle files__ belongs to one condition in a single folder. This will facilitate the comparison stage.
 
-1. Adjust in the input panel the paths where the __.pickle files__ that are generated in the first stage are located (2.2). The user should choose the maximum number of distributions(npop) before executing the following panels. The other parameters (nbins and tick_count are only for display). Additionally, it should indicate the parameters that will be deconvolved (e.g., ['D','A','V']).
+1. Adjust in the input panel the paths where the __.pickle files__ that are generated in the first stage are located (2.2). The user should choose the maximum number of distributions(npop) before executing the following panels. The other parameters (nbins and tick_count are only for display). Additionally, it should indicate the parameters that will be deconvolved (e.g., ['D','A','V']). If you would like to deconvolved the normalized version *D<sub>norm</sub>=log<sub>10</sub> (D * 1 s<sup>&alpha;</sup>/&mu;m<sup>2</sup>)*, you need to include 'D_norm' (e.g., ['D_norm','D','A','V']).
 
 2. Deconvolution General Mixture Model (GMM) Multiple (2.3). In this step, GMM is evaluated on all types of distributions (lognormal and normal) and for subpopulations (1 to npop). Evaluation is done using the Bayesian information criterion (BIC). The deconvolution results are
 summarized in a table representing the fraction of cells from the analyzed dataset. The results are best described by a combination of distribution type and the number of sub-populations for every model parameter. This is shown as table. 
