@@ -77,6 +77,9 @@ dt = 0.200
 # The models. Users must either select all or some of them  
 models_selected = ['D','DA','V','DV','DAV'] 
 
+# Define R2 threshold to filter maps
+R_square_threshold=0.6
+
 # Get the prefix, typically with the name of the video sequence  
 prefix = '%s_pixel-%2.2f_dt-%2.2f_threshold_%s' % (pathlib.Path(video_sequence).stem, pixel_size, dt, pixel_threshold)
 ```
