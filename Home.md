@@ -28,6 +28,25 @@ If you prefer to use HiDPy in your own python environemnt, you can install the d
 pip3 install -r requirements.txt 
 ```
 
+## Software environment
+
+The code executes in multiple notebooks. Therefore, we recommend using Microsoft Visual Studio code to load and run the software in a step-by-step fashion. The code depends on multiple packages. For reproducibility, we list those packages including their versions.  
+
+1.	Python’s scientific computing package: Numpy (numpy.org), ['numpy', '1.22.3'].  
+2.	Python’s scientific computing package: Scipy (scipy.org), ['scipy', '1.8.0']. 
+3.	Python’s plotting package: Matplotlib (matplotlib.org), ['matplotlib', '3.5.1'] 
+4.	Scientific computing package: OpenCV (opencv.org) and its Python bindings, ['opencv-python', '4.6.0.66'].
+5.	Python Data Analysis Library: Pandas (pandas.pydata.org), ['pandas', '2.0.1'].
+6.	Python’s plotting package: Seaborn (seaborn.pydata.org), ['seaborn', '0.11.2']. 
+7.	Python’s image processing library: ImageIO (pypi.org/project/imageio), ['imageio', '2.31.1'].
+8.	Python’s image processing library scikit-image (scikit-image.org), ['scikit-image', '0.21.0'].
+9.	Python’s probabilistic models’ package: Pomegranate (pomegranate.readthedocs.io), ['pomegranate', '0.14.8'].
+10.	Python’s pipelining package: joblib (joblib.readthedocs.io), ['joblib', '1.1.0']. 
+11.	Python’s concurrency package: multiprocessing (docs.python.org/3/library/multiprocessing.html).
+12.	Python module for writing Excel files: XlsxWriter, ['xlsxwriter', '3.1.2'].
+13.	Python’s tqdm package, ['tqdm', '4.63.0']. 
+
+
 # How to run HiDPy?
 HidPy can be used from an integrated set of Python notebooks that are documented in a step-by-step fashion to interactively show the results. An easy guide can is available in this documentation [page](Notebooks). 
 
