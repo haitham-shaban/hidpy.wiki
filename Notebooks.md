@@ -78,7 +78,7 @@ dt = 0.200
 models_selected = ['D','DA','V','DV','DAV'] 
 
 # Define R2 threshold to filter maps
-R_square_threshold=0.6
+R_square_threshold=0.9
 
 # Get the prefix, typically with the name of the video sequence  
 prefix = '%s_pixel-%2.2f_dt-%2.2f_threshold_%s' % (pathlib.Path(video_sequence).stem, pixel_size, dt, pixel_threshold)
@@ -91,7 +91,7 @@ prefix = '%s_pixel-%2.2f_dt-%2.2f_threshold_%s' % (pathlib.Path(video_sequence).
 + The analysis results will be generated to the __root output directory__.  
 + Users are allowed to set the __prefix__ string, which will be used to label the output files.  
 + Make sure that the output directory is not created in the same directory of the repository. 
-+ The __coefficient of determination (*R <sup>2</sup>*)__ threshold is recommended to keep pixels with higher statistical significance. The default value is *R <sup>2</sup>* > 0.6. A higher *R<sup>2</sup>* threshold implies higher statistical significance, but it could also lead to a reduction in the number of analyzed pixels.
++ The __coefficient of determination (*R <sup>2</sup>*)__ threshold is recommended to keep pixels with higher statistical significance. The default value is *R <sup>2</sup>* > 0.9. A higher *R<sup>2</sup>* threshold implies higher statistical significance, but it could also lead to a reduction in the number of analyzed pixels.
 
 For Batch use: This cell should be marked as 'Parameters' for reference check: [page] (https://papermill.readthedocs.io/en/latest/usage-parameterize.html)
 
